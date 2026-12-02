@@ -224,13 +224,12 @@ async function handleChat(req, res) {
 
   // Thinking: merge client intent with family-specific defaults.
   const thinking = buildThinking(nimModel, body);
-  if (thinking.extra_body) {
-    nimRequest.extra_body = { ...(clientExtraBody || {}), ...thinking.extra_body };
-  }
+  
   if (thinking.reasoning_effort && nimRequest.reasoning_effort === undefined) {
     nimRequest.reasoning_effort = thinking.reasoning_effort;
   }
-  if (clientChatKwargs !== undefined) nimRequest.chat_template_kwargs = clientChatKwargs;
+  if const thinkingKwargs = thinking.extra_body?.chat_template_kwargs;
+if (thinkingKwargs !== undefined) nimRequest.chat_template_kwargs = thinkingKwargs;
 
   console.log(`-> ${NIM_API_BASE}/chat/completions model=${nimModel} stream=${!!stream} msgs=${messages.length} thinking=${THINKING_ENABLED}`);
 
